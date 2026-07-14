@@ -1,0 +1,17 @@
+body {
+    background-color: #f4f6f9;
+}
+.card {
+    border: none;
+    border-radius: 10px;
+}
+#video-feed {
+    max-height: 480px;
+}
+.badge {
+    font-size: 1rem;
+}
+.risk-safe { background-color: #198754 !important; }
+.risk-moderate { background-color: #ffc107 !important; color:#000; }
+.risk-risk { background-color: #fd7e14 !important; }
+.risk-critical { background-color: #dc3545 !important; }

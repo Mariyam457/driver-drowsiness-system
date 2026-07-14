@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Session History{% endblock %}
+{% block content %}
+<h2 class="mb-4">Session History</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th><th>Driver</th><th>Start</th><th>End</th>
+            <th>Final Score</th><th>Blinks</th><th>Yawns</th><th>Drowsy Alerts</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in sessions %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.driver_name }}</td>
+            <td>{{ s.start_time }}</td>
+            <td>{{ s.end_time or "In progress" }}</td>
+            <td>{{ s.final_score }}</td>
+            <td>{{ s.total_blinks }}</td>
+            <td>{{ s.total_yawns }}</td>
+            <td>{{ s.total_drowsy_alerts }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-muted">No sessions recorded yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

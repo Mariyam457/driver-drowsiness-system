@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Live Monitor{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <img id="video-feed" src="" alt="Camera feed will appear here"
+                     class="img-fluid rounded border" style="display:none;">
+                <div id="placeholder" class="text-muted py-5">
+                    <i class="fa-solid fa-video fa-3x mb-3"></i>
+                    <p>Camera is off. Click "Start Monitoring" to begin.</p>
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <button id="start-btn" class="btn btn-success"><i class="fa-solid fa-play"></i> Start Monitoring</button>
+                <button id="stop-btn" class="btn btn-danger" disabled><i class="fa-solid fa-stop"></i> Stop Monitoring</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div id="alert-banner" class="alert alert-danger d-none" role="alert">
+            <i class="fa-solid fa-triangle-exclamation"></i> <span id="alert-text"></span>
+        </div>
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Driver Score</h5>
+                <h1 id="score-value" class="display-4">--</h1>
+                <span id="risk-badge" class="badge bg-secondary">UNKNOWN</span>
+            </div>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Live Metrics</h5>
+                <table class="table table-sm">
+                    <tr><td>EAR</td><td id="metric-ear">--</td></tr>
+                    <tr><td>MAR</td><td id="metric-mar">--</td></tr>
+                    <tr><td>Head Pitch</td><td id="metric-pitch">--</td></tr>
+                    <tr><td>Head Yaw</td><td id="metric-yaw">--</td></tr>
+                    <tr><td>Blink Count</td><td id="metric-blinks">--</td></tr>
+                    <tr><td>Yawn Count</td><td id="metric-yawns">--</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+{% endblock %}

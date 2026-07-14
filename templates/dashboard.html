@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Driver Safety Dashboard</h2>
+<div class="row mb-4" id="summary-cards">
+    <div class="col-md-3"><div class="card text-center shadow-sm"><div class="card-body">
+        <h6>Total Sessions</h6><h3 id="stat-sessions">--</h3></div></div></div>
+    <div class="col-md-3"><div class="card text-center shadow-sm"><div class="card-body">
+        <h6>Total Blinks</h6><h3 id="stat-blinks">--</h3></div></div></div>
+    <div class="col-md-3"><div class="card text-center shadow-sm"><div class="card-body">
+        <h6>Total Yawns</h6><h3 id="stat-yawns">--</h3></div></div></div>
+    <div class="col-md-3"><div class="card text-center shadow-sm"><div class="card-body">
+        <h6>Avg Score</h6><h3 id="stat-avg-score">--</h3></div></div></div>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">Score Over Time (Latest Session)</h5>
+        <canvas id="scoreChart" height="100"></canvas>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
